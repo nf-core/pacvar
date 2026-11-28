@@ -299,16 +299,16 @@ The `aligned_bam_to_cpg_scores` tool from [pb-CpG-tools](https://github.com/Paci
 <summary>Output files</summary>
 
 - `fibertools/`
-  - `<basename>.m6A.bam`: BAM file with m6A calls, nucleosome positions, and MSP annotations added by `ft predict-m6a` when `--skip_m6A_predict false`.
-  - `<basename>.m6A.bam.bai`: Index for the m6A/nucleosome-annotated BAM file when `--skip_m6A_predict false`.
-  - `<basename>.add_nuc.bam`: BAM file with nucleosome and MSP annotations added by `ft add-nucleosomes` when `--skip_m6A_predict true`.
-  - `<basename>.add_nuc.bam.bai`: Index for the nucleosome-annotated BAM file when `--skip_m6A_predict true`.
+  - `<basename>.m6A.bam`: BAM file with m6A calls, nucleosome positions, and MSP annotations added by `ft predict-m6a` when `skip_m6A_predict: false`.
+  - `<basename>.m6A.bam.bai`: Index for the m6A/nucleosome-annotated BAM file when `skip_m6A_predict: false`.
+  - `<basename>.add_nuc.bam`: BAM file with nucleosome and MSP annotations added by `ft add-nucleosomes` when `skip_m6A_predict: true`.
+  - `<basename>.add_nuc.bam.bai`: Index for the nucleosome-annotated BAM file when `skip_m6A_predict: true`.
   - `<basename>.m6A.bed.gz`: m6A positions extracted from the annotated BAM with `ft extract --m6a`.
   - `<basename>.nuc.bed.gz`: Nucleosome positions extracted from the annotated BAM with `ft extract --nuc`.
 
 </details>
 
-[`fibertools-rs`](https://github.com/fiberseq/fibertools-rs) provides tools for Fiber-seq data analysis. In this workflow, Fiber-seq processing runs when `--skip_fiberseq false`; it uses the haplotagged BAM when HiPhase runs, otherwise it uses the sorted BAM. When `--skip_m6A_predict false`, `ft predict-m6a` predicts m6A and adds nucleosome/MSP annotations. When `--skip_m6A_predict true`, `ft add-nucleosomes` uses existing A+a m6A calls from the input BAM. The m6A and nucleosome positions are then extracted to BED format with `ft extract --m6a` and `ft extract --nuc`.
+[`fibertools-rs`](https://github.com/fiberseq/fibertools-rs) provides tools for Fiber-seq data analysis. To enable Fiber-seq processing, set `skip_fiberseq: false` in a YAML parameter file and pass it to Nextflow with `-params-file`. The workflow uses the haplotagged BAM when HiPhase runs and the sorted BAM otherwise. In the same parameter file, set `skip_m6A_predict: false` to predict m6A and add nucleosome/MSP annotations with `ft predict-m6a`. Set `skip_m6A_predict: true` to use existing A+a m6A calls from the input BAM with `ft add-nucleosomes`. The m6A and nucleosome positions are then extracted to BED format with `ft extract --m6a` and `ft extract --nuc`.
 
 ### ensembl-vep
 

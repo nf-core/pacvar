@@ -25,6 +25,7 @@ nextflow_pipeline {
                 'sawfish/**/*_jointcall_genotyped.sv.vcf.gz',
                 'hiphase/*_{snv,sv}_phased.vcf.gz',
             ])
+            def phased_snv_vcf = vcf_files.find { file -> file.getName().endsWith('_snv_phased.vcf.gz') }
 
             assertAll(
                 { assert workflow.success },
@@ -35,6 +36,15 @@ nextflow_pipeline {
                 { assert succeeded_tasks.any { task_name -> task_name.contains('HIPHASE') } },
                 { assert succeeded_tasks.every { task_name -> !task_name.contains('FIBERTOOLSRS') } },
                 { assert succeeded_tasks.any { task_name -> task_name.contains('PBCPGTOOLS_ALIGNEDBAMTOCPGSCORES') } },
+                {
+                    assert phased_snv_vcf != null
+                    def phased_snv_count = path(phased_snv_vcf.toString()).linesGzip.count { line ->
+                        if (line.startsWith('#')) return false
+                        def fields = line.split('\t', 11)
+                        fields.length >= 10 && fields[8].split(':', 2)[0] == 'GT' && fields[9].split(':', 2)[0].contains('|')
+                    }
+                    assert phased_snv_count > 0
+                },
                 { assert snapshot(
                     workflow.trace.succeeded().size(),
                     removeNextflowVersion("$outputDir/pipeline_info/nf_core_pacvar_software_mqc_versions.yml"),

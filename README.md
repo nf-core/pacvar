@@ -46,21 +46,21 @@
 7. SNV, small indel, SV, and CNV annotation with [Ensembl VEP](https://www.ensembl.org/info/docs/tools/vep/index.html)
 
 > [!TIP]
-> Because `sawfish` consolidates both SV and CNV-related events, users may optionally disable the `HiFiCNV` step using `--skip_hificnv true` when sawfish is selected as the SV caller to avoid redundant CNV analyses.
+> Because `sawfish` consolidates both SV and CNV-related events, users may optionally disable the `HiFiCNV` step by setting `skip_hificnv: true` in a YAML parameter file when sawfish is selected as the SV caller.
 
 > [!NOTE]
-> The Ensembl VEP integration in this pipeline does not bundle plugins or custom files. Also, the current VEP cache (115) does not support the CHM13 homo sapiens genome. If using CHM13 for the `wgs` workflow, disable VEP using `--skip_ensemblvep true`. When using the default S3 VEP cache, avoid adding `--merged` or `--refseq` to custom VEP arguments because the cache does not include the additional files required by these options.
+> The Ensembl VEP integration in this pipeline does not bundle plugins or custom files. Also, the current VEP cache (115) does not support the CHM13 homo sapiens genome. If using CHM13 for the `wgs` workflow, disable VEP by setting `skip_ensemblvep: true` in a YAML parameter file. When using the default S3 VEP cache, avoid adding `--merged` or `--refseq` to custom VEP arguments because the cache does not include the additional files required by these options.
 
 **Fiber-seq Workflow Overview**
 
-Set `--skip_fiberseq false` to extend the WGS workflow with Fiber-seq processing.
+Set `skip_fiberseq: false` in a YAML parameter file to extend the WGS workflow with Fiber-seq processing.
 
 1. Predict m6A calls ([`fibertools-rs::predict-m6a`](https://github.com/fiberseq/fibertools-rs))
 2. Add nucleosome/MSP BAM auxiliary tags ([`fibertools-rs::addnucleosome`](https://github.com/fiberseq/fibertools-rs))
 3. Extracts nucleosome positions ([`fibertools-rs::extract`](https://github.com/fiberseq/fibertools-rs))
 
 > [!TIP]
-> For Fiber-seq pre-processing, set `--skip_fiberseq false` to run fibertools-rs m6A/nucleosome processing as part of the WGS workflow. Use `--skip_m6A_predict false` when the BAM contains PacBio kinetic tags (`ip`/`pw` or `fi`/`fp`/`ri`/`rp`) and needs m6A prediction; use `--skip_m6A_predict true` when the BAM already contains A+a m6A tags and only nucleosome/MSP annotation is needed.
+> In the same parameter file, set `skip_m6A_predict: false` when the BAM contains PacBio kinetic tags (`ip`/`pw` or `fi`/`fp`/`ri`/`rp`) and needs m6A prediction. Set `skip_m6A_predict: true` when the BAM already contains A+a m6A tags and only needs nucleosome/MSP annotation.
 
 > [!NOTE]
 > When using the Fiber-seq workflow, it is highly recommended to run SNV calling and HiPhase so Fiber-seq processing uses a phased BAM when available. Haplotype-phased BAMs preserve long-read haplotype context, helping downstream FIRE analyses take full advantage of long-read sequencing when inferring regulatory elements.
@@ -115,7 +115,7 @@ nextflow run nf-core/pacvar \
    --outdir <OUTDIR>
 ```
 
-Optional Boolean parameters include: `skip_demultiplexing`, `skip_snp`, `skip_sv`, `skip_phase`, `skip_hificnv`, `skip_cpg`, `skip_fiberseq`, `skip_m6A_predict`, and `skip_ensemblvep`. With Nextflow 26.04 or later, provide Boolean parameters through a YAML or JSON parameter file.
+Optional Boolean parameters include: `skip_demultiplexing`, `skip_snp`, `skip_sv`, `skip_phase`, `skip_hificnv`, `skip_cpg`, `skip_fiberseq`, `skip_m6A_predict`, and `skip_ensemblvep`. With Nextflow 26.04 or later, provide Boolean parameters through a YAML or JSON parameter file using `-params-file`, for example `-params-file params.yml`.
 
 The variant callers can be specified (on command line) using `--snv_caller <deepvariant/haplotypecaller>` and `--sv_caller <sawfish/pbsv>`.
 

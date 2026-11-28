@@ -3,21 +3,26 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.2.0] - Cocos batfish [2026-11-24]
+## [1.2.0] - Cocos batfish [Unreleased]
 
 Cocos batfish updates core alignment, variant-calling, and phasing modules, improves SNV and SV co-phasing and downstream routing, updates the pipeline to nf-core/tools 4.1.0, and expands integration test coverage.
 
 ### Changed
 
+- [nf-core/pacvar#87](https://github.com/nf-core/pacvar/pull/87): Addressed review feedback on the 1.2.0 release PR ([nf-core/pacvar#81](https://github.com/nf-core/pacvar/pull/81), reviewed by @erikrikarddaniel and @vagkaratzas). Updated Boolean parameter examples and CI configuration, and added an integration test check for phased SNV genotypes from HiPhase.
+- [nf-core/pacvar#86](https://github.com/nf-core/pacvar/pull/86): Updated the `eWaterCycle/setup-apptainer` action from v2.0.0 to v3.0.0 in the pipeline download CI workflow. (@chaochaowong, reviewed by @mashehu)
+- [nf-core/pacvar#85](https://github.com/nf-core/pacvar/pull/85): Removed the duplicate Apptainer setup step from the pipeline download CI workflow, as originally proposed in [nf-core/pacvar#84](https://github.com/nf-core/pacvar/pull/84). (@chaochaowong, reviewed by @mashehu)
 - [nf-core/pacvar#83](https://github.com/nf-core/pacvar/pull/83): Clarified that Conda and Mamba are unsupported for WGS runs using DeepVariant and removed Conda from the nf-test CI matrix. (@chaochaowong, reviewed by @mashehu)
+- [nf-core/pacvar#82](https://github.com/nf-core/pacvar/pull/82): Merged `master` into `dev` and resolved a conflict by removing the obsolete `.github/workflows/fix_linting.yml` workflow. (@chaochaowong, reviewed by @FelixKrueger)
 - [nf-core/pacvar#73](https://github.com/nf-core/pacvar/pull/73): Updated the `hiphase` module to co-phase SNV and SV calls in a single HiPhase run, while supporting SNV-only or SV-only phasing when SV or SNV calling is skipped, respectively. (@chaochaowong, reviewed by @erikrikarddaniel)
+  - Under `hiphase/`, one `*.sorted_haplotagged.bam` and one `*.stats.csv` per sample replace the separate SNV and SV BAMs (`*.snv.phased.bam` and `*.sv.phased.bam`) and statistics files (`*.snv.stats.csv` and `*.sv.stats.csv`). The phased VCFs are named `*_snv_phased.vcf.gz` and `*_sv_phased.vcf.gz`, with indexes for each VCF produced.
+  - When HiPhase runs, Ensembl VEP uses the phased SNV and SV VCFs. HiFiCNV uses the haplotagged BAM and, when available, the phased SNV VCF. pb-CpG-tools and fibertools-rs also use the haplotagged BAM.
 - [nf-core/pacvar#72](https://github.com/nf-core/pacvar/pull/72): Updated the `pbmm2`, `bcftools`, and `deepvariant` modules and brought the pipeline into compliance with nf-core/tools 4.1.0. (@chaochaowong, reviewed by @erikrikarddaniel)
-- Clarified that Conda and Mamba are unsupported for WGS runs using DeepVariant and removed Conda from the nf-test CI matrix.
 
 ### Added
 
-- Added an nf-test that consolidates DeepVariant, Sawfish, and HiPhase integration testing.
-- Added configuration and nf-test coverage for the PBSV workflow.
+- [nf-core/pacvar#73](https://github.com/nf-core/pacvar/pull/73): Added an nf-test that consolidates DeepVariant, Sawfish, and HiPhase integration testing. (@chaochaowong, reviewed by @erikrikarddaniel)
+- [nf-core/pacvar#73](https://github.com/nf-core/pacvar/pull/73): Added configuration and nf-test coverage for the PBSV workflow. (@chaochaowong, reviewed by @erikrikarddaniel)
 
 ### Fixed
 
