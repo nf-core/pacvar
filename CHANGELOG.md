@@ -3,12 +3,13 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.2.0] - Cocos batfish [Unreleased]
+## [1.2.0] - Cocos batfish [2026-12-03]
 
-Cocos batfish updates core alignment, variant-calling, and phasing modules, improves SNV and SV co-phasing and downstream routing, updates the pipeline to nf-core/tools 4.1.0, and expands integration test coverage.
+Cocos batfish updates core alignment, variant-calling, and phasing modules, improves SNV and SV co-phasing and downstream routing, updates the pipeline to the nf-core/tools 4.2.2 template, and expands integration test coverage.
 
 ### Changed
 
+- [nf-core/pacvar#88](https://github.com/nf-core/pacvar/pull/88): Updated the nf-core template from 4.1.0 to 4.2.2. (@chaochaowong, reviewed by ...)
 - [nf-core/pacvar#87](https://github.com/nf-core/pacvar/pull/87): Updated Boolean parameter documentation to use YAML parameter-file syntax compatible with Nextflow 26.04. (@chaochaowong, reviewed by @vagkaratzas)
 - [nf-core/pacvar#86](https://github.com/nf-core/pacvar/pull/86): Updated the `eWaterCycle/setup-apptainer` action from v2.0.0 to v3.0.0 in the pipeline download CI workflow. (@chaochaowong, reviewed by @mashehu)
 - [nf-core/pacvar#85](https://github.com/nf-core/pacvar/pull/85): Removed the duplicate Apptainer setup step from the pipeline download CI workflow, as originally proposed in [nf-core/pacvar#84](https://github.com/nf-core/pacvar/pull/84). (@chaochaowong, reviewed by @mashehu)
