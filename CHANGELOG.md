@@ -9,7 +9,7 @@ Cocos batfish updates core alignment, variant-calling, and phasing modules, impr
 
 ### Changed
 
-- [nf-core/pacvar#87](https://github.com/nf-core/pacvar/pull/87): Addressed review feedback on the 1.2.0 release PR ([nf-core/pacvar#81](https://github.com/nf-core/pacvar/pull/81), reviewed by @erikrikarddaniel and @vagkaratzas). Updated Boolean parameter examples and CI configuration, and added an integration test check for phased SNV genotypes from HiPhase.
+- [nf-core/pacvar#87](https://github.com/nf-core/pacvar/pull/87): Updated Boolean parameter documentation to use YAML parameter-file syntax compatible with Nextflow 26.04. (@chaochaowong, reviewed by @vagkaratzas)
 - [nf-core/pacvar#86](https://github.com/nf-core/pacvar/pull/86): Updated the `eWaterCycle/setup-apptainer` action from v2.0.0 to v3.0.0 in the pipeline download CI workflow. (@chaochaowong, reviewed by @mashehu)
 - [nf-core/pacvar#85](https://github.com/nf-core/pacvar/pull/85): Removed the duplicate Apptainer setup step from the pipeline download CI workflow, as originally proposed in [nf-core/pacvar#84](https://github.com/nf-core/pacvar/pull/84). (@chaochaowong, reviewed by @mashehu)
 - [nf-core/pacvar#83](https://github.com/nf-core/pacvar/pull/83): Clarified that Conda and Mamba are unsupported for WGS runs using DeepVariant and removed Conda from the nf-test CI matrix. (@chaochaowong, reviewed by @mashehu)
@@ -21,6 +21,7 @@ Cocos batfish updates core alignment, variant-calling, and phasing modules, impr
 
 ### Added
 
+- [nf-core/pacvar#71](https://github.com/nf-core/pacvar/pull/71): Added `manifest.diagram` to provide a canonical path to the pipeline overview diagram. (@ewels, reviewed by @chaochaowong)
 - [nf-core/pacvar#73](https://github.com/nf-core/pacvar/pull/73): Added an nf-test that consolidates DeepVariant, Sawfish, and HiPhase integration testing. (@chaochaowong, reviewed by @erikrikarddaniel)
 - [nf-core/pacvar#73](https://github.com/nf-core/pacvar/pull/73): Added configuration and nf-test coverage for the PBSV workflow. (@chaochaowong, reviewed by @erikrikarddaniel)
 

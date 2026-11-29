@@ -37,7 +37,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [MultiQC](#multiqc)
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
-When `--skip_demultiplexing` is false (default behavior)
+When `skip_demultiplexing: false` (default behavior)
 
 ### lima
 
@@ -55,9 +55,9 @@ When `--skip_demultiplexing` is false (default behavior)
 
 Note:
 
-- If `--skip_demultiplexing` is true:
+- If `skip_demultiplexing: true`:
   `<basename> = <sample>`
-- If `--skip_demultiplexing` is false:
+- If `skip_demultiplexing: false`:
   `<basename> = <sample>.<barcode-pair>`
 
 [lima](https://lima.how) is a PacBio tool for **demultiplexing HiFi sequencing data** by identifying and trimming barcode sequences, producing per-sample BAM files and associated demultiplexing reports.
