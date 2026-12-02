@@ -9,7 +9,7 @@ Cocos batfish updates core alignment, variant-calling, and phasing modules, impr
 
 ### Changed
 
-- [nf-core/pacvar#88](https://github.com/nf-core/pacvar/pull/88): Updated the nf-core template from 4.1.0 to 4.2.2. (@chaochaowong, reviewed by ...)
+- [nf-core/pacvar#88](https://github.com/nf-core/pacvar/pull/88): Updated the nf-core template from 4.1.0 to 4.2.2. (@chaochaowong, reviewed by @FelixKrueger)
 - [nf-core/pacvar#87](https://github.com/nf-core/pacvar/pull/87): Updated Boolean parameter documentation to use YAML parameter-file syntax compatible with Nextflow 26.04. (@chaochaowong, reviewed by @vagkaratzas)
 - [nf-core/pacvar#86](https://github.com/nf-core/pacvar/pull/86): Updated the `eWaterCycle/setup-apptainer` action from v2.0.0 to v3.0.0 in the pipeline download CI workflow. (@chaochaowong, reviewed by @mashehu)
 - [nf-core/pacvar#85](https://github.com/nf-core/pacvar/pull/85): Removed the duplicate Apptainer setup step from the pipeline download CI workflow, as originally proposed in [nf-core/pacvar#84](https://github.com/nf-core/pacvar/pull/84). (@chaochaowong, reviewed by @mashehu)
