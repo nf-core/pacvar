@@ -3,6 +3,47 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - Cocos batfish [2026-12-03]
+
+Cocos batfish updates core alignment, variant-calling, and phasing modules, improves SNV and SV co-phasing and downstream routing, updates the pipeline to the nf-core/tools 4.2.2 template, and expands integration test coverage.
+
+### Changed
+
+- [nf-core/pacvar#88](https://github.com/nf-core/pacvar/pull/88): Updated the nf-core template from 4.1.0 to 4.2.2. (@chaochaowong, reviewed by @FelixKrueger)
+- [nf-core/pacvar#87](https://github.com/nf-core/pacvar/pull/87): Updated Boolean parameter documentation to use YAML parameter-file syntax compatible with Nextflow 26.04. (@chaochaowong, reviewed by @vagkaratzas)
+- [nf-core/pacvar#86](https://github.com/nf-core/pacvar/pull/86): Updated the `eWaterCycle/setup-apptainer` action from v2.0.0 to v3.0.0 in the pipeline download CI workflow. (@chaochaowong, reviewed by @mashehu)
+- [nf-core/pacvar#85](https://github.com/nf-core/pacvar/pull/85): Removed the duplicate Apptainer setup step from the pipeline download CI workflow, as originally proposed in [nf-core/pacvar#84](https://github.com/nf-core/pacvar/pull/84). (@chaochaowong, reviewed by @mashehu)
+- [nf-core/pacvar#83](https://github.com/nf-core/pacvar/pull/83): Clarified that Conda and Mamba are unsupported for WGS runs using DeepVariant and removed Conda from the nf-test CI matrix. (@chaochaowong, reviewed by @mashehu)
+- [nf-core/pacvar#82](https://github.com/nf-core/pacvar/pull/82): Merged `master` into `dev` and resolved a conflict by removing the obsolete `.github/workflows/fix_linting.yml` workflow. (@chaochaowong, reviewed by @FelixKrueger)
+- [nf-core/pacvar#73](https://github.com/nf-core/pacvar/pull/73): Updated the `hiphase` module to co-phase SNV and SV calls in a single HiPhase run, while supporting SNV-only or SV-only phasing when SV or SNV calling is skipped, respectively. (@chaochaowong, reviewed by @erikrikarddaniel)
+  - Under `hiphase/`, one `*.sorted_haplotagged.bam` and one `*.stats.csv` per sample replace the separate SNV and SV BAMs (`*.snv.phased.bam` and `*.sv.phased.bam`) and statistics files (`*.snv.stats.csv` and `*.sv.stats.csv`). The phased VCFs are named `*_snv_phased.vcf.gz` and `*_sv_phased.vcf.gz`, with indexes for each VCF produced.
+  - When HiPhase runs, Ensembl VEP uses the phased SNV and SV VCFs. HiFiCNV uses the haplotagged BAM and, when available, the phased SNV VCF. pb-CpG-tools and fibertools-rs also use the haplotagged BAM.
+- [nf-core/pacvar#72](https://github.com/nf-core/pacvar/pull/72): Updated the `pbmm2`, `bcftools`, and `deepvariant` modules and brought the pipeline into compliance with nf-core/tools 4.1.0. (@chaochaowong, reviewed by @erikrikarddaniel)
+
+### Added
+
+- [nf-core/pacvar#71](https://github.com/nf-core/pacvar/pull/71): Added `manifest.diagram` to provide a canonical path to the pipeline overview diagram. (@ewels, reviewed by @chaochaowong)
+- [nf-core/pacvar#73](https://github.com/nf-core/pacvar/pull/73): Added an nf-test that consolidates DeepVariant, Sawfish, and HiPhase integration testing. (@chaochaowong, reviewed by @erikrikarddaniel)
+- [nf-core/pacvar#73](https://github.com/nf-core/pacvar/pull/73): Added configuration and nf-test coverage for the PBSV workflow. (@chaochaowong, reviewed by @erikrikarddaniel)
+
+### Fixed
+
+- [nf-core/pacvar#69](https://github.com/nf-core/pacvar/issues/69): Updated the HiPhase module to correct phased VCF filename extensions and generate the associated index files.
+- [nf-core/pacvar#68](https://github.com/nf-core/pacvar/issues/68): Updated the `pbmm2` module to resolve failures when processing PacBio Vega data.
+
+### Dependencies
+
+| Tool        | Previous version | New version |
+| ----------- | ---------------- | ----------- |
+| hiphase     | 1.5.0            | 1.6.0       |
+| pbmm2       | 1.14.99          | 26.2.0      |
+| bcftools    | 1.22             | 1.23.1      |
+| deepvariant | 1.9.0            | 1.10.0      |
+
+### Removed
+
+- Removed the unused, deprecated top-level `deepvariant` module.
+
 ## [1.1.0] - Neon tetra [2026-06-05]
 
 Neon tetra expands the WGS workflow with new copy number variant, structural variant, methylation, Fiber-seq, and variant annotation capabilities. This release also updates the pipeline template to nf-core/tools 4.0.2 and refreshes core nf-core modules and infrastructure.
