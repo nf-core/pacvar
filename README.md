@@ -132,19 +132,24 @@ For more details about the output files and reports, please refer to the
 
 ## Credits
 
-nf-core/pacvar was originally written by Tanya Sarkin Jain. Contributions by Chao-Jen Wong and Stijn Van de Sompele were added starting with version 1.1.0dev and continuing in later releases.
+nf-core/pacvar was originally written by Tanya Sarkin Jain. Contributions by Chao-Jen Wong and Stijn Van de Sompele were added starting with version 1.1.0 and continuing in later releases.
 
 We thank the following people for their extensive assistance in the development of this pipeline:
 
-- Evangelos Karatzas for his meticulous review involving 73 conversation threads.
-- Tania Jain for providing comments and guidance throughout the v1.1.0 development phase.
+- Evangelos Karatzas (@vagkaratzas)
+- Daniel Lundin (@erikrikarddaniel)
+- Matthias Hörtenhuber (@mashehu)
+- Felix Krueger (@FelixKrueger)
+- Simon Pearce (@SPPearce)
+- Jonathan Manning (@pinin4fjords)
+- YiJin Xiong (@YiJin-Xiong)
 - The Seqera and nf-core communities: Many members have contributed by reviewing modules and pull requests. This pipeline is a community effort.
 
 ## Contributions and Support
 
 If you would like to contribute to this pipeline, please see the [contributing guidelines](docs/CONTRIBUTING.md).
 
-For further information or help, don't hesitate to get in touch on the [Slack `#pacvar` channel](https://nfcore.slack.com/channels/pacvar) (you can join with [this invite](https://nf-co.re/join/slack)).
+For further information or help, please feel free to get in touch on the [Slack `#pacvar` channel](https://nfcore.slack.com/channels/pacvar) (you can join with [this invite](https://nf-co.re/join/slack)).
 
 ## Citations
 

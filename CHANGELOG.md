@@ -13,7 +13,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Dependencies
 
-
 ## [1.2.0] - Cocos batfish [2026-12-03]
 
 Cocos batfish updates core alignment, variant-calling, and phasing modules, improves SNV and SV co-phasing and downstream routing, updates the pipeline to the nf-core/tools 4.2.2 template, and expands integration test coverage.
