@@ -28,7 +28,7 @@
                     "sawfish": "2.2.0"
                 },
                 "Workflow": {
-                    "nf-core/pacvar": "v1.2.0"
+                    "nf-core/pacvar": "v1.3.0dev"
                 }
             },
             [
@@ -146,7 +146,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-10-19T17:17:42.045456097",
+        "timestamp": "2026-12-03T07:30:42.328673134",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

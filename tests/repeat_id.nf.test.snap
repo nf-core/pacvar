@@ -31,7 +31,7 @@
                     "trgt": "5.0.0-e9acee0"
                 },
                 "Workflow": {
-                    "nf-core/pacvar": "v1.2.0"
+                    "nf-core/pacvar": "v1.3.0dev"
                 }
             },
             [
@@ -277,7 +277,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-10-19T17:03:07.551633029",
+        "timestamp": "2026-12-03T07:28:03.023390283",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
