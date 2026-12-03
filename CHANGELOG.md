@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [nf-core/pacvar#90](https://github.com/nf-core/pacvar/pull/90): Bumped the pipeline version to 1.3.0dev. (@chaochaowong, reviewed by @prototaxites and @vagkaratzas)
+
 ### Added
 
 ### Fixed
