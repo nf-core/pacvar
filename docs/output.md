@@ -16,6 +16,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
   - [pbmm2](#pbmm2) - Align samples to reference genome
   - [SAMTools sort](#samtools) - Sort BAM files
   - [SAMTools index](#samtools) - Index BAM files
+  - [SAMTools stats](#samtools) - Alignment statistics
 - WGS workflow
   - [DeepVariant](#deepvariant-rundeepvariant) - Variant call SNVs and small indels
   - [GATK4 Haplotypecaller](#gatk4-haplotypecaller) - Variant call SNVs and small indels
@@ -82,10 +83,11 @@ Note:
 - `samtools/`
   - `<basename>.sorted.bam`: The sorted BAM file.
   - `<basename>.sorted.bam.bai`: The indexed BAM file.
+  - `<basename>.stats`: Alignment statistics for the sorted BAM file.
 
 </details>
 
-[SAMTools](https://github.com/samtools/samtools) Sort and index aligned bams.
+[SAMTools](https://github.com/samtools/samtools) Sort and index aligned bams, and collect alignment statistics.
 
 ### GATK4 HaplotypeCaller
 
