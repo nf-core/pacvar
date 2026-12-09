@@ -1,7 +1,7 @@
 {
     "Run PBMM2, DeepVariant, Sawfish, HiPhase and pb-CpG-tools": {
         "content": [
-            9,
+            10,
             {
                 "DEEPVARIANT_RUNDEEPVARIANT": {
                     "deepvariant": "1.10.0"
@@ -20,6 +20,9 @@
                 },
                 "SAMTOOLS_SORT": {
                     "samtools": "1.23.1"
+                },
+                "SAMTOOLS_STATS": {
+                    "samtools": 1.25
                 },
                 "SAWFISH_DISCOVER": {
                     "sawfish": "2.2.0"
@@ -55,8 +58,25 @@
                 "multiqc/multiqc_data/multiqc.parquet",
                 "multiqc/multiqc_data/multiqc_citations.txt",
                 "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_general_stats.txt",
+                "multiqc/multiqc_data/multiqc_samtools_stats.txt",
                 "multiqc/multiqc_data/multiqc_software_versions.txt",
                 "multiqc/multiqc_data/multiqc_sources.txt",
+                "multiqc/multiqc_data/samtools-stats-dp.txt",
+                "multiqc/multiqc_data/samtools_alignment_plot.txt",
+                "multiqc/multiqc_plots",
+                "multiqc/multiqc_plots/pdf",
+                "multiqc/multiqc_plots/pdf/samtools-stats-dp.pdf",
+                "multiqc/multiqc_plots/pdf/samtools_alignment_plot-cnt.pdf",
+                "multiqc/multiqc_plots/pdf/samtools_alignment_plot-pct.pdf",
+                "multiqc/multiqc_plots/png",
+                "multiqc/multiqc_plots/png/samtools-stats-dp.png",
+                "multiqc/multiqc_plots/png/samtools_alignment_plot-cnt.png",
+                "multiqc/multiqc_plots/png/samtools_alignment_plot-pct.png",
+                "multiqc/multiqc_plots/svg",
+                "multiqc/multiqc_plots/svg/samtools-stats-dp.svg",
+                "multiqc/multiqc_plots/svg/samtools_alignment_plot-cnt.svg",
+                "multiqc/multiqc_plots/svg/samtools_alignment_plot-pct.svg",
                 "multiqc/multiqc_report.html",
                 "pbcpgtools",
                 "pbcpgtools/revio-with-m6a-tags.sorted_haplotagged.cpgscores.combined.bed.gz",
@@ -72,6 +92,7 @@
                 "samtools",
                 "samtools/revio-with-m6a-tags.sorted.bam",
                 "samtools/revio-with-m6a-tags.sorted.bam.bai",
+                "samtools/revio-with-m6a-tags.stats",
                 "sawfish",
                 "sawfish/revio-with-m6a-tags",
                 "sawfish/revio-with-m6a-tags/revio-with-m6a-tags_discovery",
@@ -108,13 +129,17 @@
                 "revio-with-m6a-tags.blocks.csv:md5,c73fa66a91e55a0507db48c51c2a729e",
                 "revio-with-m6a-tags.haplotag.csv:md5,3ad25fb326fad704b1ffb892974b36ca",
                 "revio-with-m6a-tags.summary.csv:md5,b05033138bfb27b3bc8c135b1653f597",
-                "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
+                "multiqc_citations.txt:md5,ee1baba4adea57b43a9ae59ce7e1dd7f",
+                "multiqc_samtools_stats.txt:md5,799456d70e8e1d661bd193504f78fbc8",
+                "samtools-stats-dp.txt:md5,efbb39b5f3788f863609e789ac82ff8e",
+                "samtools_alignment_plot.txt:md5,16079b8ff8ea4a916e0ed2f6768c3286",
                 "revio-with-m6a-tags.sorted_haplotagged.cpgscores.combined.bed.gz:md5,8c05b415c10b63a24ad7349e59c1275f",
                 "revio-with-m6a-tags.sorted_haplotagged.cpgscores.combined.bed.gz.tbi:md5,51f5d7ad1ea317dd0ea49324fc7d7d13",
                 "revio-with-m6a-tags.sorted_haplotagged.cpgscores.combined.bw:md5,97a02a72de0e8af9638a0a2d7ad2df1c",
                 "revio-with-m6a-tags.sorted_haplotagged.cpgscores.hap1.bed.gz:md5,34057a62bcdbf5c93f8d0a6f441d7fc4",
                 "revio-with-m6a-tags.sorted_haplotagged.cpgscores.hap1.bed.gz.tbi:md5,b706244527d4fd6e98e967d0beabc442",
                 "revio-with-m6a-tags.sorted_haplotagged.cpgscores.hap1.bw:md5,8756b4349fcc55f5b24ade46ceac912b",
+                "revio-with-m6a-tags.stats:md5,ebe3b9389b62ff2fd868edd490b71469",
                 "assembly.regions.bed:md5,f76af8e04d838b2048deb210765b9fd5",
                 "contig.alignment.bam:md5,6f55d99a88465a2f2840b2738df973bf",
                 "contig.alignment.bam.csi:md5,cdeeb227deb2a9d39be2f377413b1506",
@@ -146,10 +171,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-03T07:30:42.328673134",
+        "timestamp": "2026-12-09T11:41:58.778298048",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.4"
         }
     }
 }
