@@ -144,6 +144,7 @@ We thank the following people for their extensive assistance in the development 
 - Simon Pearce (@SPPearce)
 - Jonathan Manning (@pinin4fjords)
 - YiJin Xiong (@YiJin-Xiong)
+- Olga Brovkina (@brovolia)
 - The Seqera and nf-core communities: Many members have contributed by reviewing modules and pull requests. This pipeline is a community effort.
 
 ## Contributions and Support
