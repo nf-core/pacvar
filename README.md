@@ -30,6 +30,7 @@
 1. Demultiplex reads ([`lima`](https://lima.how))
 2. Align reads ([`pbmm2`](https://github.com/PacificBiosciences/pbmm2))
 3. Sort and index alignments ([`SAMtools`](https://sourceforge.net/projects/samtools/files/samtools/))
+4. Collect alignment statistics ([`SAMtools stats`](https://sourceforge.net/projects/samtools/files/samtools/))
 
 **WGS Workflow Overview**
 
@@ -143,6 +144,7 @@ We thank the following people for their extensive assistance in the development 
 - Simon Pearce (@SPPearce)
 - Jonathan Manning (@pinin4fjords)
 - YiJin Xiong (@YiJin-Xiong)
+- Olga Brovkina (@brovolia)
 - The Seqera and nf-core communities: Many members have contributed by reviewing modules and pull requests. This pipeline is a community effort.
 
 ## Contributions and Support

@@ -25,6 +25,7 @@ nextflow_pipeline {
             assertAll(
                 { assert workflow.success },
                 { assert succeeded_tasks.any { task_name -> task_name.contains('PBMM2_ALIGN') } },
+                { assert succeeded_tasks.any { task_name -> task_name.contains('SAMTOOLS_STATS') } },
                 { assert succeeded_tasks.any { task_name -> task_name.contains('PBSV_DISCOVER') } },
                 { assert succeeded_tasks.any { task_name -> task_name.contains('PBSV_CALL') } },
                 { assert succeeded_tasks.every { task_name -> !task_name.contains('HIPHASE') } },

@@ -1,7 +1,7 @@
 {
     "Provide fail bam via samplesheet (optional) and merge in case of repeat workflow": {
         "content": [
-            21,
+            23,
             {
                 "BCFTOOLS_INDEX": {
                     "bcftools": "1.23.1"
@@ -27,6 +27,9 @@
                 "SAMTOOLS_SORT_TRGT": {
                     "samtools": "1.23.1"
                 },
+                "SAMTOOLS_STATS": {
+                    "samtools": 1.25
+                },
                 "TRGT_GENOTYPE": {
                     "trgt": "5.0.0-e9acee0"
                 },
@@ -50,8 +53,25 @@
                 "multiqc/multiqc_data/multiqc.parquet",
                 "multiqc/multiqc_data/multiqc_citations.txt",
                 "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_general_stats.txt",
+                "multiqc/multiqc_data/multiqc_samtools_stats.txt",
                 "multiqc/multiqc_data/multiqc_software_versions.txt",
                 "multiqc/multiqc_data/multiqc_sources.txt",
+                "multiqc/multiqc_data/samtools-stats-dp.txt",
+                "multiqc/multiqc_data/samtools_alignment_plot.txt",
+                "multiqc/multiqc_plots",
+                "multiqc/multiqc_plots/pdf",
+                "multiqc/multiqc_plots/pdf/samtools-stats-dp.pdf",
+                "multiqc/multiqc_plots/pdf/samtools_alignment_plot-cnt.pdf",
+                "multiqc/multiqc_plots/pdf/samtools_alignment_plot-pct.pdf",
+                "multiqc/multiqc_plots/png",
+                "multiqc/multiqc_plots/png/samtools-stats-dp.png",
+                "multiqc/multiqc_plots/png/samtools_alignment_plot-cnt.png",
+                "multiqc/multiqc_plots/png/samtools_alignment_plot-pct.png",
+                "multiqc/multiqc_plots/svg",
+                "multiqc/multiqc_plots/svg/samtools-stats-dp.svg",
+                "multiqc/multiqc_plots/svg/samtools_alignment_plot-cnt.svg",
+                "multiqc/multiqc_plots/svg/samtools_alignment_plot-pct.svg",
                 "multiqc/multiqc_report.html",
                 "pbmm2",
                 "pbmm2/sample1_fail.aligned.bam",
@@ -65,10 +85,12 @@
                 "samtools",
                 "samtools/sample1.sorted.bam",
                 "samtools/sample1.sorted.bam.bai",
+                "samtools/sample1.stats",
                 "samtools/sample1.trgt.sorted.bam",
                 "samtools/sample1.trgt.sorted.bam.bai",
                 "samtools/sample2.sorted.bam",
                 "samtools/sample2.sorted.bam.bai",
+                "samtools/sample2.stats",
                 "samtools/sample2.trgt.sorted.bam",
                 "samtools/sample2.trgt.sorted.bam.bai",
                 "trgt",
@@ -82,7 +104,12 @@
                 "trgt/sample2_C9ORF72_motifs.png"
             ],
             [
-                "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
+                "multiqc_citations.txt:md5,ee1baba4adea57b43a9ae59ce7e1dd7f",
+                "multiqc_samtools_stats.txt:md5,6aa5fff778686571a03958eec390bcbb",
+                "samtools-stats-dp.txt:md5,2d657de8c8c265fc71abdf5fe3b97782",
+                "samtools_alignment_plot.txt:md5,6df2289ea4f0eef2f6907ae16b69c323",
+                "sample1.stats:md5,80e08b3761b6d6c0dacdd4a99e31bf6a",
+                "sample2.stats:md5,a1eaedfb850e8bc92e1f65433c09bb61"
             ],
             [
                 [
@@ -235,10 +262,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-03T07:27:19.520845716",
+        "timestamp": "2026-12-07T16:06:42.937904347",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.4"
         }
     }
 }

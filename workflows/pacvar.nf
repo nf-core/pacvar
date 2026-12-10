@@ -34,6 +34,7 @@ include { LIMA                                                    } from '../mod
 include { PBTK_PBMERGE                                            } from '../modules/nf-core/pbtk/pbmerge/main'
 include { SAMTOOLS_INDEX                                          } from '../modules/nf-core/samtools/index/main'
 include { SAMTOOLS_SORT                                           } from '../modules/nf-core/samtools/sort/main'
+include { SAMTOOLS_STATS                                          } from '../modules/nf-core/samtools/stats/main'
 include { PBMM2_ALIGN                                             } from '../modules/nf-core/pbmm2/align/main'
 include { HIPHASE                                                 } from '../modules/nf-core/hiphase/main'
 include { PBCPGTOOLS_ALIGNEDBAMTOCPGSCORES                        } from '../modules/nf-core/pbcpgtools/alignedbamtocpgscores/main'
@@ -67,6 +68,7 @@ workflow PACVAR {
 
     main:
     ch_versions = channel.empty()
+    ch_multiqc_files = channel.empty()
 
     // demultiplexing
     if (!params.skip_demultiplexing) {
@@ -149,6 +151,9 @@ workflow PACVAR {
     bam_bai_ch = SAMTOOLS_SORT.out.bam.join(SAMTOOLS_INDEX.out.index)
     ordered_bam_ch = bam_bai_ch.map { meta, bam, bai -> [meta, bam] }
     ordered_bai_ch = bam_bai_ch.map { meta, bam, bai -> [meta, bai] }
+
+    SAMTOOLS_STATS(bam_bai_ch, fasta_with_fai_ch)
+    ch_multiqc_files = ch_multiqc_files.mix(SAMTOOLS_STATS.out.stats.map { meta, stats -> stats })
 
     //if whole genome sequencing call CNV and SV call the WGS workflow + phase
     if (params.workflow == 'wgs') {
@@ -356,9 +361,6 @@ workflow PACVAR {
             intervals)
 
     }
-
-    // MODULE: MultiQC
-    ch_multiqc_files = channel.empty()
 
     //
     // Collate and save software versions

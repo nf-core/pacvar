@@ -132,6 +132,11 @@
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/samtools/sort/samtools-sort.diff"
                     },
+                    "samtools/stats": {
+                        "branch": "master",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "installed_by": ["modules"]
+                    },
                     "sawfish/discover": {
                         "branch": "master",
                         "git_sha": "61cd0d3823f5596e86f09d55d21f96c871845d19",

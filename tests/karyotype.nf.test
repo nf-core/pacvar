@@ -22,8 +22,12 @@ nextflow_pipeline {
             def bam_files  = getAllFilesFromDir(params.outdir, include: ['**/*.bam'])
             // vcf_files: All vcf files
             def vcf_files  = getAllFilesFromDir(params.outdir, include: ['**/*.vcf.gz'])
+            // stats_files: All samtools stats files
+            def stats_files = getAllFilesFromDir(params.outdir, include: ['samtools/*.stats'])
             assertAll(
                 { assert workflow.success},
+                { assert workflow.trace.succeeded()*.name.any { task_name -> task_name.contains('SAMTOOLS_STATS') } },
+                { assert !stats_files.isEmpty() },
                 { assert snapshot(
                     // Number of tasks
                     workflow.trace.succeeded().size(),
