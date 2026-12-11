@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - [nf-core/pacvar#91](https://github.com/nf-core/pacvar/issues/91): Added `samtools stats` to collect alignment statistics for the sorted BAM file, feeding into the MultiQC report (@brovolia, reviewed by @chaochaowong).
+- [nf-core/pacvar#93](https://github.com/nf-core/pacvar/issues/93): Added `cramino` to collect long-read alignment QC statistics for the sorted BAM file, feeding into the MultiQC report (@brovolia).
 
 ### Fixed
 
