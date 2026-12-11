@@ -9,6 +9,9 @@
                 "BCFTOOLS_SORT": {
                     "bcftools": "1.23.1"
                 },
+                "CRAMINO": {
+                    "cramino": "2.0.0"
+                },
                 "PBMM2_ALIGN": {
                     "pbmm2": "26.2.0"
                 },
@@ -43,6 +46,9 @@
                 "bcftools/sample1.sorted.vcf.gz.csi",
                 "bcftools/sample2.sorted.vcf.gz",
                 "bcftools/sample2.sorted.vcf.gz.csi",
+                "cramino",
+                "cramino/sample1.txt",
+                "cramino/sample2.txt",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/llms-full.txt",
