@@ -3,6 +3,9 @@
         "content": [
             10,
             {
+                "CRAMINO": {
+                    "cramino": "2.0.0"
+                },
                 "DEEPVARIANT_RUNDEEPVARIANT": {
                     "deepvariant": "1.10.0"
                 },
@@ -35,6 +38,8 @@
                 }
             },
             [
+                "cramino",
+                "cramino/revio-with-m6a-tags.txt",
                 "deepvariant",
                 "deepvariant/revio-with-m6a-tags.snv.g.vcf.gz",
                 "deepvariant/revio-with-m6a-tags.snv.g.vcf.gz.tbi",
@@ -122,6 +127,7 @@
                 "sawfish/revio-with-m6a-tags/revio-with-m6a-tags_jointcall/sawfish.log"
             ],
             [
+                "revio-with-m6a-tags.txt:md5,f49d50a02d39328507a7f800a6c5ebc9",
                 "revio-with-m6a-tags.snv.g.vcf.gz:md5,3ff03f5bb5babe88fdeb06a9b6612361",
                 "revio-with-m6a-tags.snv.g.vcf.gz.tbi:md5,56fa2fb185879efd03d9897e67c62da0",
                 "revio-with-m6a-tags.snv.vcf.gz:md5,d20ff541dd1dbbb1884e7fa9db352174",

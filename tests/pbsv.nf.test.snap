@@ -6,6 +6,9 @@
                 "BCFTOOLS_INDEX": {
                     "bcftools": "1.23.1"
                 },
+                "CRAMINO": {
+                    "cramino": "2.0.0"
+                },
                 "PBMM2_ALIGN": {
                     "pbmm2": "26.2.0"
                 },
@@ -32,6 +35,8 @@
                 }
             },
             [
+                "cramino",
+                "cramino/revio-with-m6a-tags.txt",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/llms-full.txt",
