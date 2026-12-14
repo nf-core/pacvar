@@ -1,7 +1,7 @@
 {
     "Provide sample-specific repeat_id via samplesheet, if no value is provided use params.repeat_id": {
         "content": [
-            31,
+            34,
             {
                 "BCFTOOLS_INDEX": {
                     "bcftools": "1.23.1"
@@ -120,6 +120,9 @@
                 "trgt/sample3_DMPK_motifs.png"
             ],
             [
+                "sample1.txt:md5,5c79465ca13ce823607d0a9e09214701",
+                "sample2.txt:md5,67468606ffc1aebf2a77276b8a197a6b",
+                "sample3.txt:md5,1d45841195b200bef9ceaad8bcd19361",
                 "multiqc_citations.txt:md5,ee1baba4adea57b43a9ae59ce7e1dd7f",
                 "multiqc_samtools_stats.txt:md5,79d8ed9362e1e6b883a86f4137761ad4",
                 "samtools-stats-dp.txt:md5,ea33a9da57cab5e8342befbae0756f4b",
@@ -313,7 +316,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-07T16:08:34.660585091",
+        "timestamp": "2026-12-14T10:04:40.412708547",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"

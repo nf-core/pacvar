@@ -1,7 +1,7 @@
 {
     "Run PBMM2 and PBSV": {
         "content": [
-            9,
+            10,
             {
                 "BCFTOOLS_INDEX": {
                     "bcftools": "1.23.1"
@@ -80,6 +80,7 @@
                 "samtools/revio-with-m6a-tags.stats"
             ],
             [
+                "revio-with-m6a-tags.txt:md5,f49d50a02d39328507a7f800a6c5ebc9",
                 "multiqc_citations.txt:md5,ee1baba4adea57b43a9ae59ce7e1dd7f",
                 "multiqc_samtools_stats.txt:md5,799456d70e8e1d661bd193504f78fbc8",
                 "samtools-stats-dp.txt:md5,efbb39b5f3788f863609e789ac82ff8e",
@@ -97,7 +98,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-07T16:07:22.808339799",
+        "timestamp": "2026-12-14T10:03:54.003172552",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"

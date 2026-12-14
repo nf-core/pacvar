@@ -1,7 +1,7 @@
 {
     "-profile test": {
         "content": [
-            11,
+            12,
             {
                 "BCFTOOLS_INDEX": {
                     "bcftools": "1.23.1"
@@ -90,6 +90,7 @@
                 "trgt/sample1_C9ORF72_motifs.png"
             ],
             [
+                "sample1.txt:md5,96fb9619ccbf70dc55141ed1a312f28a",
                 "multiqc_citations.txt:md5,ee1baba4adea57b43a9ae59ce7e1dd7f",
                 "multiqc_samtools_stats.txt:md5,a05fcb99c0133111de520c96b28dd9da",
                 "samtools-stats-dp.txt:md5,203534cb73f460249fad271a9df72b7a",
@@ -97,7 +98,7 @@
                 "sample1.stats:md5,6027a7e62ac4949482dde51677534c82"
             ]
         ],
-        "timestamp": "2026-12-07T16:04:27.043410197",
+        "timestamp": "2026-12-14T10:01:21.115034544",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"

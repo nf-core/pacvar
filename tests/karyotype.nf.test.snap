@@ -1,7 +1,7 @@
 {
     "Params: karyotype in samplesheet": {
         "content": [
-            21,
+            23,
             {
                 "BCFTOOLS_INDEX": {
                     "bcftools": "1.23.1"
@@ -103,6 +103,8 @@
                 "trgt/sample2_C9ORF72_motifs.png"
             ],
             [
+                "sample1.txt:md5,cb130cfbfe58e8dd00d8e042ca89e4c5",
+                "sample2.txt:md5,47aef090af94c9e010c529e355cc979b",
                 "multiqc_citations.txt:md5,ee1baba4adea57b43a9ae59ce7e1dd7f",
                 "multiqc_samtools_stats.txt:md5,518c6504dee3d630f338e71a82a3bfe0",
                 "samtools-stats-dp.txt:md5,1b5740e310ebdaa27786a7bb0ddf9baf",
@@ -235,7 +237,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-07T16:05:17.873670802",
+        "timestamp": "2026-12-14T10:02:04.947082926",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"
