@@ -24,6 +24,9 @@ nextflow_pipeline {
             def vcf_files  = getAllFilesFromDir(params.outdir, include: ['**/*.vcf.gz'])
             // stats_files: All samtools stats files
             def stats_files = getAllFilesFromDir(params.outdir, include: ['samtools/*.stats'])
+            // cramino_stats: cramino QC output, with the non-deterministic BAM creation-time line dropped
+            def cramino_stats = getAllFilesFromDir(params.outdir, include: ['cramino/*.txt'])
+                .collect { file -> [ file.getName(), file.text.split("\n")[0..-2].findAll { it } ] }
             assertAll(
                 { assert workflow.success},
                 { assert workflow.trace.succeeded()*.name.any { task_name -> task_name.contains('SAMTOOLS_STATS') } },
@@ -40,7 +43,9 @@ nextflow_pipeline {
                     // All bam files
                     bam_files.collect{ file -> [ file.getName(), bam(file.toString(), stringency: "lenient").getStatistics() ] },
                     // All vcf files
-                    vcf_files.collect{ file -> [ file.getName(), path(file.toString()).vcf.variants.size() ] }
+                    vcf_files.collect{ file -> [ file.getName(), path(file.toString()).vcf.variants.size() ] },
+                    // cramino QC stats, sanitized
+                    cramino_stats
                 ).match() }
             )
         }

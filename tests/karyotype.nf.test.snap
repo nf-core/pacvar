@@ -103,8 +103,6 @@
                 "trgt/sample2_C9ORF72_motifs.png"
             ],
             [
-                "sample1.txt:md5,cb130cfbfe58e8dd00d8e042ca89e4c5",
-                "sample2.txt:md5,47aef090af94c9e010c529e355cc979b",
                 "multiqc_citations.txt:md5,ee1baba4adea57b43a9ae59ce7e1dd7f",
                 "multiqc_samtools_stats.txt:md5,518c6504dee3d630f338e71a82a3bfe0",
                 "samtools-stats-dp.txt:md5,1b5740e310ebdaa27786a7bb0ddf9baf",
@@ -235,9 +233,59 @@
                     "sample2.vcf.gz",
                     1
                 ]
+            ],
+            [
+                [
+                    "sample1.txt",
+                    [
+                        "File name\tsample1.sorted.bam",
+                        "Number of alignments\t564",
+                        "% from total reads\t100.00",
+                        "Number of reads\t564",
+                        "Yield [Gb]\t0.00",
+                        "Mean coverage\t380.06",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t3713",
+                        "N75\t3707",
+                        "Median length\t3712.00",
+                        "Mean length\t4161.79",
+                        "N50 aligned\t3679",
+                        "N75 aligned\t3645",
+                        "Median length aligned\t3675.00",
+                        "Mean length aligned\t3417.88",
+                        "Median identity\t99.87",
+                        "Mean identity\t99.84",
+                        "Modal identity\t99.8",
+                        "Path\tsample1.sorted.bam"
+                    ]
+                ],
+                [
+                    "sample2.txt",
+                    [
+                        "File name\tsample2.sorted.bam",
+                        "Number of alignments\t564",
+                        "% from total reads\t100.00",
+                        "Number of reads\t564",
+                        "Yield [Gb]\t0.00",
+                        "Mean coverage\t380.06",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t3713",
+                        "N75\t3707",
+                        "Median length\t3712.00",
+                        "Mean length\t4161.79",
+                        "N50 aligned\t3679",
+                        "N75 aligned\t3645",
+                        "Median length aligned\t3675.00",
+                        "Mean length aligned\t3417.88",
+                        "Median identity\t99.87",
+                        "Mean identity\t99.84",
+                        "Modal identity\t99.8",
+                        "Path\tsample2.sorted.bam"
+                    ]
+                ]
             ]
         ],
-        "timestamp": "2026-12-14T10:02:04.947082926",
+        "timestamp": "2026-12-14T10:19:23.261714484",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"

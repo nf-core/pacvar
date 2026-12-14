@@ -120,9 +120,6 @@
                 "trgt/sample3_DMPK_motifs.png"
             ],
             [
-                "sample1.txt:md5,5c79465ca13ce823607d0a9e09214701",
-                "sample2.txt:md5,67468606ffc1aebf2a77276b8a197a6b",
-                "sample3.txt:md5,1d45841195b200bef9ceaad8bcd19361",
                 "multiqc_citations.txt:md5,ee1baba4adea57b43a9ae59ce7e1dd7f",
                 "multiqc_samtools_stats.txt:md5,79d8ed9362e1e6b883a86f4137761ad4",
                 "samtools-stats-dp.txt:md5,ea33a9da57cab5e8342befbae0756f4b",
@@ -314,9 +311,83 @@
                     "sample3.vcf.gz",
                     5
                 ]
+            ],
+            [
+                [
+                    "sample1.txt",
+                    [
+                        "File name\tsample1.sorted.bam",
+                        "Number of alignments\t3812",
+                        "% from total reads\t100.00",
+                        "Number of reads\t3706",
+                        "Yield [Gb]\t0.01",
+                        "Mean coverage\t404.93",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t4494",
+                        "N75\t3850",
+                        "Median length\t3985.00",
+                        "Mean length\t5722.94",
+                        "N50 aligned\t3679",
+                        "N75 aligned\t3278",
+                        "Median length aligned\t3366.00",
+                        "Mean length aligned\t2681.75",
+                        "Median identity\t99.86",
+                        "Mean identity\t97.10",
+                        "Modal identity\t99.8",
+                        "Path\tsample1.sorted.bam"
+                    ]
+                ],
+                [
+                    "sample2.txt",
+                    [
+                        "File name\tsample2.sorted.bam",
+                        "Number of alignments\t3812",
+                        "% from total reads\t100.00",
+                        "Number of reads\t3706",
+                        "Yield [Gb]\t0.01",
+                        "Mean coverage\t404.93",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t4494",
+                        "N75\t3850",
+                        "Median length\t3985.00",
+                        "Mean length\t5722.94",
+                        "N50 aligned\t3679",
+                        "N75 aligned\t3278",
+                        "Median length aligned\t3366.00",
+                        "Mean length aligned\t2681.75",
+                        "Median identity\t99.86",
+                        "Mean identity\t97.10",
+                        "Modal identity\t99.8",
+                        "Path\tsample2.sorted.bam"
+                    ]
+                ],
+                [
+                    "sample3.txt",
+                    [
+                        "File name\tsample3.sorted.bam",
+                        "Number of alignments\t3812",
+                        "% from total reads\t100.00",
+                        "Number of reads\t3706",
+                        "Yield [Gb]\t0.01",
+                        "Mean coverage\t404.93",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t4494",
+                        "N75\t3850",
+                        "Median length\t3985.00",
+                        "Mean length\t5722.94",
+                        "N50 aligned\t3679",
+                        "N75 aligned\t3278",
+                        "Median length aligned\t3366.00",
+                        "Mean length aligned\t2681.75",
+                        "Median identity\t99.86",
+                        "Mean identity\t97.10",
+                        "Modal identity\t99.8",
+                        "Path\tsample3.sorted.bam"
+                    ]
+                ]
             ]
         ],
-        "timestamp": "2026-12-14T10:04:40.412708547",
+        "timestamp": "2026-12-14T10:21:54.82723537",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"

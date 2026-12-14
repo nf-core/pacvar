@@ -21,6 +21,8 @@ pbtk/*.{bam,bam.pbi}
 # PBSV fileDate headers and the derived CSI bytes vary;
 # pbsv.nf.test snapshots the VCF records instead.
 pbsv/*.{vcf,vcf.gz,vcf.gz.csi}
+# cramino embeds the BAM's filesystem creation time, which is non-deterministic across runs.
+cramino/*.txt
 lima/*.consensusreadset.xml
 lima/*.json
 sawfish/**/*.{vcf.gz,vcf.gz.tbi}

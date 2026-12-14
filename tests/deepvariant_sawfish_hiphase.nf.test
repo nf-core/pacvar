@@ -26,6 +26,9 @@ nextflow_pipeline {
                 'hiphase/*_{snv,sv}_phased.vcf.gz',
             ])
             def phased_snv_vcf = vcf_files.find { file -> file.getName().endsWith('_snv_phased.vcf.gz') }
+            // cramino_stats: cramino QC output, with the non-deterministic BAM creation-time line dropped
+            def cramino_stats = getAllFilesFromDir(params.outdir, include: ['cramino/*.txt'])
+                .collect { file -> [ file.getName(), file.text.split("\n")[0..-2].findAll { it } ] }
 
             assertAll(
                 { assert workflow.success },
@@ -52,7 +55,9 @@ nextflow_pipeline {
                     stable_content,
                     vcf_files.collect { file ->
                         [file.getName(), path(file.toString()).linesGzip.count { line -> !line.startsWith('#') }]
-                    }
+                    },
+                    // cramino QC stats, sanitized
+                    cramino_stats
                 ).match() }
             )
         }
