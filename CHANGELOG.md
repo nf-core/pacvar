@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - [nf-core/pacvar#91](https://github.com/nf-core/pacvar/issues/91): Added `samtools stats` to collect alignment statistics for the sorted BAM file, feeding into the MultiQC report (@brovolia, reviewed by @chaochaowong).
-- [nf-core/pacvar#93](https://github.com/nf-core/pacvar/issues/93): Added `cramino` to collect long-read alignment QC statistics for the sorted BAM file, feeding into the MultiQC report (@brovolia).
+- [nf-core/pacvar#93](https://github.com/nf-core/pacvar/issues/93): Added `cramino` to collect long-read alignment QC statistics for the sorted BAM file. MultiQC 1.35 does not yet include a Cramino parser, so these metrics are available in the per-sample `cramino/<sample>.txt` files rather than the MultiQC report; a Cramino parser has been merged upstream ([MultiQC#3615](https://github.com/MultiQC/MultiQC/pull/3615)) and the metrics will appear in the report once the pipeline upgrades to a MultiQC release that includes it (@brovolia).
 
 ### Fixed
 
