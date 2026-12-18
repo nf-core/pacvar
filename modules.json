@@ -15,6 +15,11 @@
                         "git_sha": "feef37435aea56816adf4b3bde1fc76aac327a8d",
                         "installed_by": ["modules"]
                     },
+                    "cramino": {
+                        "branch": "master",
+                        "git_sha": "66514d1a6ff0beeb258bdadca3eee8e3317911f8",
+                        "installed_by": ["modules"]
+                    },
                     "deepvariant/callvariants": {
                         "branch": "master",
                         "git_sha": "4a4ccce52d5a280b0b136ff3ac841607debed92b",

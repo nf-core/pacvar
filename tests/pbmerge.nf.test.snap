@@ -1,13 +1,16 @@
 {
     "Provide fail bam via samplesheet (optional) and merge in case of repeat workflow": {
         "content": [
-            23,
+            25,
             {
                 "BCFTOOLS_INDEX": {
                     "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_SORT": {
                     "bcftools": "1.23.1"
+                },
+                "CRAMINO": {
+                    "cramino": "2.0.0"
                 },
                 "PBMM2_ALIGN": {
                     "pbmm2": "26.2.0"
@@ -46,6 +49,9 @@
                 "bcftools/sample1.sorted.vcf.gz.csi",
                 "bcftools/sample2.sorted.vcf.gz",
                 "bcftools/sample2.sorted.vcf.gz.csi",
+                "cramino",
+                "cramino/sample1.txt",
+                "cramino/sample2.txt",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/llms-full.txt",
@@ -260,9 +266,59 @@
                     "sample2.vcf.gz",
                     1
                 ]
+            ],
+            [
+                [
+                    "sample1.txt",
+                    [
+                        "File name\tsample1.sorted.bam",
+                        "Number of alignments\t116",
+                        "% from total reads\t100.00",
+                        "Number of reads\t115",
+                        "Yield [Gb]\t0.00",
+                        "Mean coverage\t81.65",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t3679",
+                        "N75\t3678",
+                        "Median length\t3679.00",
+                        "Mean length\t3973.35",
+                        "N50 aligned\t3679",
+                        "N75 aligned\t3678",
+                        "Median length aligned\t3679.00",
+                        "Mean length aligned\t3570.15",
+                        "Median identity\t99.78",
+                        "Mean identity\t98.38",
+                        "Modal identity\t99.8",
+                        "Path\tsample1.sorted.bam"
+                    ]
+                ],
+                [
+                    "sample2.txt",
+                    [
+                        "File name\tsample2.sorted.bam",
+                        "Number of alignments\t92",
+                        "% from total reads\t100.00",
+                        "Number of reads\t92",
+                        "Yield [Gb]\t0.00",
+                        "Mean coverage\t66.71",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t3679",
+                        "N75\t3678",
+                        "Median length\t3679.00",
+                        "Mean length\t3677.67",
+                        "N50 aligned\t3679",
+                        "N75 aligned\t3678",
+                        "Median length aligned\t3679.00",
+                        "Mean length aligned\t3677.66",
+                        "Median identity\t99.78",
+                        "Mean identity\t99.74",
+                        "Modal identity\t99.8",
+                        "Path\tsample2.sorted.bam"
+                    ]
+                ]
             ]
         ],
-        "timestamp": "2026-12-07T16:06:42.937904347",
+        "timestamp": "2026-12-14T10:20:11.512229308",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"

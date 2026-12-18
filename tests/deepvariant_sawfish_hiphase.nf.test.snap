@@ -1,8 +1,11 @@
 {
     "Run PBMM2, DeepVariant, Sawfish, HiPhase and pb-CpG-tools": {
         "content": [
-            10,
+            11,
             {
+                "CRAMINO": {
+                    "cramino": "2.0.0"
+                },
                 "DEEPVARIANT_RUNDEEPVARIANT": {
                     "deepvariant": "1.10.0"
                 },
@@ -35,6 +38,8 @@
                 }
             },
             [
+                "cramino",
+                "cramino/revio-with-m6a-tags.txt",
                 "deepvariant",
                 "deepvariant/revio-with-m6a-tags.snv.g.vcf.gz",
                 "deepvariant/revio-with-m6a-tags.snv.g.vcf.gz.tbi",
@@ -169,9 +174,35 @@
                     "revio-with-m6a-tags_jointcall_genotyped.sv.vcf.gz",
                     1
                 ]
+            ],
+            [
+                [
+                    "revio-with-m6a-tags.txt",
+                    [
+                        "File name\trevio-with-m6a-tags.sorted.bam",
+                        "Number of alignments\t176",
+                        "% from total reads\t100.00",
+                        "Number of reads\t84",
+                        "Yield [Gb]\t0.00",
+                        "Mean coverage\t0.85",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t20664",
+                        "N75\t18305",
+                        "Median length\t20012.50",
+                        "Mean length\t19898.21",
+                        "N50 aligned\t17442",
+                        "N75 aligned\t5406",
+                        "Median length aligned\t283.00",
+                        "Mean length aligned\t1805.93",
+                        "Median identity\t91.27",
+                        "Mean identity\t91.49",
+                        "Modal identity\t87.5",
+                        "Path\trevio-with-m6a-tags.sorted.bam"
+                    ]
+                ]
             ]
         ],
-        "timestamp": "2026-12-09T11:41:58.778298048",
+        "timestamp": "2026-12-14T10:27:54.260975369",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"
