@@ -31,6 +31,7 @@
 2. Align reads ([`pbmm2`](https://github.com/PacificBiosciences/pbmm2))
 3. Sort and index alignments ([`SAMtools`](https://sourceforge.net/projects/samtools/files/samtools/))
 4. Collect alignment statistics ([`SAMtools stats`](https://sourceforge.net/projects/samtools/files/samtools/))
+5. Collect long-read alignment QC statistics ([`Cramino`](https://github.com/wdecoster/cramino))
 
 **WGS Workflow Overview**
 
