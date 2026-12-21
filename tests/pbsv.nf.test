@@ -21,6 +21,9 @@ nextflow_pipeline {
             def vcf_files = getAllFilesFromDir(params.outdir, include: [
                 'pbsv/*.sv.vcf.gz',
             ])
+            // cramino_stats: cramino QC output, with the non-deterministic BAM creation-time line dropped
+            def cramino_stats = getAllFilesFromDir(params.outdir, include: ['cramino/*.txt'])
+                .collect { file -> [ file.getName(), file.text.split("\n")[0..-2].findAll { it } ] }
 
             assertAll(
                 { assert workflow.success },
@@ -38,7 +41,9 @@ nextflow_pipeline {
                     stable_content,
                     vcf_files.collect { file ->
                         [file.getName(), path(file.toString()).linesGzip.findAll { line -> !line.startsWith('#') }]
-                    }
+                    },
+                    // cramino QC stats, sanitized
+                    cramino_stats
                 ).match() }
             )
         }

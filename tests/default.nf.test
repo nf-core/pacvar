@@ -17,6 +17,9 @@ nextflow_pipeline {
             def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
             // stable_content: All files in ${params.outdir}/ with stable content
             def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            // cramino_stats: cramino QC output, with the non-deterministic BAM creation-time line dropped
+            def cramino_stats = getAllFilesFromDir(params.outdir, include: ['cramino/*.txt'])
+                .collect { file -> [ file.getName(), file.text.split("\n")[0..-2].findAll { it } ] }
             assert workflow.success
             assertAll(
                 { assert snapshot(
@@ -27,7 +30,9 @@ nextflow_pipeline {
                     // All stable path name, with a relative path
                     stable_path,
                     // All files with stable contents
-                    stable_content
+                    stable_content,
+                    // cramino QC stats, sanitized
+                    cramino_stats
                 ).match() }
             )
         }

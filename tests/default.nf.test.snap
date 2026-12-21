@@ -1,13 +1,16 @@
 {
     "-profile test": {
         "content": [
-            11,
+            12,
             {
                 "BCFTOOLS_INDEX": {
                     "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_SORT": {
                     "bcftools": "1.23.1"
+                },
+                "CRAMINO": {
+                    "cramino": "2.0.0"
                 },
                 "PBMM2_ALIGN": {
                     "pbmm2": "26.2.0"
@@ -41,6 +44,8 @@
                 "bcftools",
                 "bcftools/sample1.sorted.vcf.gz",
                 "bcftools/sample1.sorted.vcf.gz.csi",
+                "cramino",
+                "cramino/sample1.txt",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/llms-full.txt",
@@ -90,9 +95,35 @@
                 "samtools-stats-dp.txt:md5,203534cb73f460249fad271a9df72b7a",
                 "samtools_alignment_plot.txt:md5,680ed9f06b4faa26a43c092269d3c2c8",
                 "sample1.stats:md5,6027a7e62ac4949482dde51677534c82"
+            ],
+            [
+                [
+                    "sample1.txt",
+                    [
+                        "File name\tsample1.sorted.bam",
+                        "Number of alignments\t134",
+                        "% from total reads\t100.00",
+                        "Number of reads\t134",
+                        "Yield [Gb]\t0.00",
+                        "Mean coverage\t96.70",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t3679",
+                        "N75\t3678",
+                        "Median length\t3679.00",
+                        "Mean length\t3885.40",
+                        "N50 aligned\t3679",
+                        "N75 aligned\t3678",
+                        "Median length aligned\t3679.00",
+                        "Mean length aligned\t3660.32",
+                        "Median identity\t99.81",
+                        "Mean identity\t99.75",
+                        "Modal identity\t99.8",
+                        "Path\tsample1.sorted.bam"
+                    ]
+                ]
             ]
         ],
-        "timestamp": "2026-12-07T16:04:27.043410197",
+        "timestamp": "2026-12-14T10:18:34.689606091",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"

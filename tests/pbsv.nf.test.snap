@@ -1,10 +1,13 @@
 {
     "Run PBMM2 and PBSV": {
         "content": [
-            9,
+            10,
             {
                 "BCFTOOLS_INDEX": {
                     "bcftools": "1.23.1"
+                },
+                "CRAMINO": {
+                    "cramino": "2.0.0"
                 },
                 "PBMM2_ALIGN": {
                     "pbmm2": "26.2.0"
@@ -32,6 +35,8 @@
                 }
             },
             [
+                "cramino",
+                "cramino/revio-with-m6a-tags.txt",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/llms-full.txt",
@@ -90,9 +95,35 @@
                         "chr12_42381197_42461234\t30160\tpbsv.INS.DUP.0\tG\t<DUP>\t.\tPASS\tSVTYPE=DUP;END=30195;SVLEN=35\tGT:AD:DP\t1/1:0,3:3"
                     ]
                 ]
+            ],
+            [
+                [
+                    "revio-with-m6a-tags.txt",
+                    [
+                        "File name\trevio-with-m6a-tags.sorted.bam",
+                        "Number of alignments\t176",
+                        "% from total reads\t100.00",
+                        "Number of reads\t84",
+                        "Yield [Gb]\t0.00",
+                        "Mean coverage\t0.85",
+                        "Yield [Gb] (>25kb)\t0.00",
+                        "N50\t20664",
+                        "N75\t18305",
+                        "Median length\t20012.50",
+                        "Mean length\t19898.21",
+                        "N50 aligned\t17442",
+                        "N75 aligned\t5406",
+                        "Median length aligned\t283.00",
+                        "Mean length aligned\t1805.93",
+                        "Median identity\t91.27",
+                        "Mean identity\t91.49",
+                        "Modal identity\t87.5",
+                        "Path\trevio-with-m6a-tags.sorted.bam"
+                    ]
+                ]
             ]
         ],
-        "timestamp": "2026-12-07T16:07:22.808339799",
+        "timestamp": "2026-12-14T10:20:46.864280556",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"

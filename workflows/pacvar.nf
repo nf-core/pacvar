@@ -4,6 +4,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 include { FASTQC                 } from '../modules/nf-core/fastqc/main'
+include { CRAMINO                } from '../modules/nf-core/cramino/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -154,6 +155,10 @@ workflow PACVAR {
 
     SAMTOOLS_STATS(bam_bai_ch, fasta_with_fai_ch)
     ch_multiqc_files = ch_multiqc_files.mix(SAMTOOLS_STATS.out.stats.map { meta, stats -> stats })
+
+    // alignment QC
+    CRAMINO(bam_bai_ch)
+    ch_multiqc_files = ch_multiqc_files.mix(CRAMINO.out.stats.map { _meta, stats -> stats })
 
     //if whole genome sequencing call CNV and SV call the WGS workflow + phase
     if (params.workflow == 'wgs') {

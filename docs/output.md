@@ -17,6 +17,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
   - [SAMTools sort](#samtools) - Sort BAM files
   - [SAMTools index](#samtools) - Index BAM files
   - [SAMTools stats](#samtools) - Alignment statistics
+  - [Cramino](#cramino) - Long-read alignment QC statistics
 - WGS workflow
   - [DeepVariant](#deepvariant-rundeepvariant) - Variant call SNVs and small indels
   - [GATK4 Haplotypecaller](#gatk4-haplotypecaller) - Variant call SNVs and small indels
@@ -88,6 +89,20 @@ Note:
 </details>
 
 [SAMTools](https://github.com/samtools/samtools) Sort and index aligned bams, and collect alignment statistics.
+
+### Cramino
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `cramino/`
+  - `<sample>.txt`: Per-sample long-read alignment QC statistics (read length, yield, coverage, N50, identity, etc.) for the sorted BAM file.
+
+</details>
+
+[Cramino](https://github.com/wdecoster/cramino) is a tool for fast quality assessment of long-read BAM/CRAM files, reporting metrics such as yield, coverage, read length N50 and identity.
+
+**Note:** MultiQC 1.35, the version currently pinned in this pipeline, does not yet include a Cramino parser, so these metrics are not shown in the MultiQC HTML report. They are available in the per-sample `cramino/<sample>.txt` files. A Cramino parser has already been merged upstream ([MultiQC#3615](https://github.com/MultiQC/MultiQC/pull/3615)); once the pipeline upgrades to a MultiQC release that includes it, these metrics will also appear in the report.
 
 ### GATK4 HaplotypeCaller
 
